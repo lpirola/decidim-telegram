@@ -1,0 +1,37 @@
+{
+  "update_id": 900000005,
+  "my_chat_member": {
+    "chat": {
+      "id": -1009000000001,
+      "title": "Grupo do Processo Teste",
+      "type": "supergroup"
+    },
+    "from": {
+      "id": 100000001,
+      "is_bot": false,
+      "first_name": "Maria",
+      "last_name": "Teste",
+      "username": "maria_teste",
+      "language_code": "pt-br"
+    },
+    "date": 1764849840,
+    "old_chat_member": {
+      "user": {
+        "id": 200000001,
+        "is_bot": true,
+        "first_name": "Decidim Teste",
+        "username": "decidim_teste_bot"
+      },
+      "status": "member"
+    },
+    "new_chat_member": {
+      "user": {
+        "id": 200000001,
+        "is_bot": true,
+        "first_name": "Decidim Teste",
+        "username": "decidim_teste_bot"
+      },
+      "status": "left"
+    }
+  }
+}

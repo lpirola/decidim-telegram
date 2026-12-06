@@ -1,0 +1,21 @@
+{
+  "update_id": 900000006,
+  "message": {
+    "message_id": 5,
+    "from": {
+      "id": 100000001,
+      "is_bot": false,
+      "first_name": "Maria",
+      "last_name": "Teste",
+      "username": "maria_teste",
+      "language_code": "pt-br"
+    },
+    "chat": {
+      "id": -4000000001,
+      "title": "Grupo do Processo Teste",
+      "type": "group"
+    },
+    "date": 1764849900,
+    "migrate_to_chat_id": -1009000000001
+  }
+}

@@ -1,0 +1,10 @@
+<% add_decidim_page_title(t(".title")) %>
+<%= decidim_form_for @form, url: bots_path, html: { class: "form" } do |form| %>
+  <div class="item_show__header">
+    <h1 class="item_show__header-title"><%= t(".title") %></h1>
+  </div>
+
+  <%= render partial: "form", locals: { form: } %>
+
+  <%= form.submit t("bots.form.save", scope: "decidim.telegram.admin"), class: "button button__sm button__secondary" %>
+<% end %>

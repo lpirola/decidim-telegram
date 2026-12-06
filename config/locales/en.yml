@@ -1,0 +1,188 @@
+---
+en:
+  activemodel:
+    attributes:
+      bot:
+        token: Bot token
+        username: Bot username
+  decidim:
+    events:
+      telegram:
+        account_linked:
+          email_intro: 'A Telegram account was linked to your account. It can now see your nickname and act on your behalf through the bot.'
+          email_outro: 'If it was not you, unlink it now at <a href="%{resource_url}">%{resource_url}</a> or send /desvincular to the bot.'
+          email_subject: Telegram account linked
+          notification_title: 'A Telegram account was linked to your account. If it was not you, <a href="%{resource_path}">unlink it</a> now (or send /desvincular to the bot).'
+    telegram:
+      account:
+        destroy:
+          success: Your Telegram account was unlinked.
+        link:
+          already_linked: Your account is already linked to Telegram. Unlink it first to link another Telegram account.
+          not_allowed: Your account cannot be linked to Telegram now. Confirm your email and accept the terms of service first.
+          unavailable: Telegram is not available in this organization.
+        menu:
+          telegram: Telegram
+        no_username: "(Telegram account without username)"
+        show:
+          deep_link_help: Open the link below on the device where you use Telegram and press Start. It works once and expires in %{minutes} minutes. Do not share it.
+          generate_link: Connect Telegram
+          link_help: Connect your Telegram account to the bot %{bot} to see your profile and receive messages there.
+          linked_as: 'Your account is linked to the Telegram account:'
+          linked_at: Linked on %{date}.
+          not_linked: Your account is not linked to Telegram.
+          open_telegram: Open Telegram
+          title: Telegram
+          unavailable: Telegram is not available in this organization.
+          unlink: Unlink Telegram
+          unlink_confirm: Unlink your Telegram account?
+          unlink_help: You can also unlink it by sending /desvincular to the bot.
+      admin:
+        bots:
+          create:
+            error: There was a problem creating the Telegram bot.
+            success: Telegram bot created. Test the connection and register the webhook to activate it.
+          edit:
+            title: Edit Telegram bot
+          form:
+            save: Save
+            token_help: Token given by @BotFather. Leave blank to keep the current token. It is stored encrypted and never shown again.
+            username_help: Username of the bot, without the @ (e.g. my_city_bot).
+          index:
+            actions:
+              pause: Pause
+              register_webhook: Register webhook
+              resume: Resume
+              test_connection: Test connection
+            empty: This organization has no Telegram bot yet.
+            headers:
+              actions: Actions
+              status: Status
+              username: Bot
+              webhook_registered_at: Webhook registered at
+            never: Never
+            new: New bot
+            statuses:
+              active: Active
+              draft: Draft
+              paused: Paused
+            title: Telegram bot
+          new:
+            title: New Telegram bot
+          pause:
+            error: Only an active bot can be paused.
+            success: Telegram bot paused. Updates are ignored until it is resumed.
+          register_webhook:
+            error: 'The webhook could not be registered: %{reason}'
+            success: Webhook registered at Telegram. The bot is active.
+          resume:
+            error: Only a paused bot can be resumed.
+            success: Telegram bot resumed.
+          test_connection:
+            error: 'The connection test failed: %{reason}'
+            success: Connection OK, Telegram answered as @%{username}.
+          update:
+            error: There was a problem updating the Telegram bot.
+            success: Telegram bot updated.
+          username_mismatch: The token belongs to @%{username}, not to the configured username.
+        chat_links:
+          destroy:
+            success: The Telegram group was unlinked from this space.
+          generate_link:
+            unavailable: The Telegram bot of this organization is not active.
+          index:
+            actions:
+              disable_debates: Turn off debates
+              disable_meetings: Turn off meetings
+              enable_debates: Turn on debates
+              enable_meetings: Turn on meetings
+              unlink: Unlink
+              unlink_confirm: Unlink this Telegram group from the space? The bot stays in the group but stops posting.
+            disabled: 'Off'
+            empty: No Telegram group is linked to this space yet.
+            enabled: 'On'
+            generate_help: Generate a link to add the bot %{bot} to a Telegram group and link that group to this space. You must be able to add members to the group.
+            generate_link: Link a Telegram group
+            headers:
+              actions: Actions
+              chat_title: Group
+              notify_debates: New debates
+              notify_meetings: New meetings
+              status: Status
+            open_telegram: Choose the group in Telegram
+            startgroup_help: Open the link below where you use Telegram and choose the group. The bot %{bot} joins the group and links it to this space. The link works once and expires in %{minutes} minutes. Do not share it.
+            statuses:
+              active: Active
+              inactive: Inactive (bot removed from the group)
+            title: Telegram groups
+            unavailable: The Telegram bot of this organization is not active. An organization administrator must set it up first.
+          update:
+            success: Notifications of the Telegram group updated.
+        menu:
+          chat_links: Telegram groups
+          telegram: Telegram
+      admin_log:
+        bot:
+          create: "%{user_name} created the Telegram bot"
+          pause: "%{user_name} paused the Telegram bot"
+          register_webhook: "%{user_name} registered the Telegram bot webhook"
+          resume: "%{user_name} resumed the Telegram bot"
+          update: "%{user_name} updated the Telegram bot"
+      bot:
+        group_start:
+          errors:
+            expired: This link has expired. Generate a new one in the administration of the space.
+            invalid_token: This link is not valid for linking a group. Generate a new one in the administration of the space.
+            linked_to_other_space: This group is already linked to another space. Unlink it there first.
+            used: This link was already used. Generate a new one in the administration of the space.
+            wrong_organization: This link does not belong to this bot. Generate a new one in the administration of the space.
+          linked: 'Done! This group is linked to "%{space}" and will receive its news.'
+        meeting_link:
+          not_found: Meeting not found. It may have been removed or you may not have access to it.
+          not_linked: 'To get the meeting link, link your Telegram to your Decidim account first: sign in and open %{account_url}'
+        not_allowed: 'Your Decidim account cannot act through Telegram right now (it may be blocked or deleted, or it needs to confirm the email or accept the terms of service). Sign in on the website: %{account_url}'
+        profile:
+          linked: 'You are linked to the Decidim user %{nickname}. Profile: %{profile_url}'
+          not_linked: 'Your Telegram is not linked to a Decidim account. To link it, sign in and open: %{account_url}'
+        start:
+          errors:
+            already_linked: Your Telegram is already linked to this Decidim account.
+            expired: 'This link has expired. Generate a new one at: %{account_url}'
+            invalid_token: 'This link is not valid. Generate a new one at: %{account_url}'
+            telegram_linked_to_other: This Telegram is already linked to another Decidim account. Send /desvincular first.
+            used: 'This link was already used. Generate a new one at: %{account_url}'
+            user_linked_to_other: 'That Decidim account is already linked to another Telegram account. Unlink it on the website first: %{account_url}'
+            user_not_allowed: 'This Decidim account cannot be linked now (it may be blocked or deleted, or it needs to confirm the email or accept the terms of service). Sign in on the website: %{account_url}'
+            wrong_organization: 'This link does not belong to this bot. Generate a new one at: %{account_url}'
+          linked: 'Done! Your Telegram is linked to the Decidim user %{nickname}. Profile: %{profile_url}. To undo, send /desvincular.'
+          welcome: 'Hello! To link your Telegram to your Decidim account, sign in and open: %{account_url}'
+          welcome_linked: Hello, %{nickname}! Send /perfil to see your profile or /desvincular to unlink.
+        unlink:
+          not_linked: 'Your Telegram is not linked to a Decidim account. To link it: %{account_url}'
+          unlinked: 'Your Telegram was unlinked from your Decidim account. To link again: %{account_url}'
+      meeting_link:
+        closed: This meeting has already ended.
+        header: Meeting link
+        online_not_allowed: The online link is only for people registered in this meeting. Register on the meeting page.
+        online_url: 'Join online: %{url}'
+        online_url_pending: The online link is not available yet. Check the meeting page.
+        page_url: 'Meeting page: %{url}'
+        reminder_header: 'Reminder: upcoming meeting'
+        withdrawn: This meeting was withdrawn.
+      notifications:
+        buttons:
+          get_link: Get the link
+          view: View on the platform
+        debate:
+          header: New debate
+        meeting:
+          address: 'Where: %{address}'
+          header: New meeting
+          online_url: 'Online: %{url}'
+          type: 'Type: %{type}'
+          types:
+            hybrid: Hybrid
+            in_person: In person
+            online: Online
+          when: 'When: %{start} - %{end}'
+        space: 'In: %{space}'

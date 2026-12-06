@@ -1,0 +1,41 @@
+<%= render layout: "layouts/decidim/shared/layout_user_profile" do %>
+  <% add_decidim_page_title(t("decidim.telegram.account.show.title")) %>
+  <% content_for(:subtitle) { t("decidim.telegram.account.show.title") } %>
+
+  <div class="form__wrapper pt-0" id="telegram-account">
+    <% if account %>
+      <p id="telegram-account-status">
+        <%= t("decidim.telegram.account.show.linked_as") %>
+        <strong id="telegram-account-username"><%= account.display_username || t("decidim.telegram.account.no_username") %></strong>
+      </p>
+      <p><%= t("decidim.telegram.account.show.linked_at", date: l(account.created_at, format: :decidim_short)) %></p>
+      <p><%= t("decidim.telegram.account.show.unlink_help") %></p>
+      <%= button_to t("decidim.telegram.account.show.unlink"),
+                    decidim.telegram_account_path,
+                    method: :delete,
+                    class: "button button__sm button__secondary",
+                    data: { confirm: t("decidim.telegram.account.show.unlink_confirm") } %>
+    <% elsif bot&.active? %>
+      <p id="telegram-account-status"><%= t("decidim.telegram.account.show.not_linked") %></p>
+      <% if deep_link %>
+        <p><%= t("decidim.telegram.account.show.deep_link_help", minutes: link_token_ttl_minutes) %></p>
+        <p>
+          <%= link_to t("decidim.telegram.account.show.open_telegram"), deep_link,
+                      id: "telegram-deep-link",
+                      class: "button button__sm button__secondary",
+                      target: "_blank",
+                      rel: "noopener noreferrer" %>
+        </p>
+        <p><code><%= deep_link %></code></p>
+      <% else %>
+        <p><%= t("decidim.telegram.account.show.link_help", bot: "@#{bot.username}") %></p>
+        <%= button_to t("decidim.telegram.account.show.generate_link"),
+                      decidim.telegram_account_link_path,
+                      method: :post,
+                      class: "button button__sm button__secondary" %>
+      <% end %>
+    <% else %>
+      <p id="telegram-account-status"><%= t("decidim.telegram.account.show.unavailable") %></p>
+    <% end %>
+  </div>
+<% end %>

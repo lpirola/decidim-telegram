@@ -1,0 +1,79 @@
+<% add_decidim_page_title(t(".title")) %>
+<div class="card" id="telegram-chat-links">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t(".title") %>
+    </h1>
+  </div>
+
+  <div class="card-section">
+    <% if bot&.active? %>
+      <% if startgroup_link %>
+        <p><%= t(".startgroup_help", minutes: link_token_ttl_minutes, bot: "@#{bot.username}") %></p>
+        <p>
+          <%= link_to t(".open_telegram"), startgroup_link,
+                      id: "telegram-startgroup-link",
+                      class: "button button__sm button__secondary",
+                      target: "_blank",
+                      rel: "noopener noreferrer" %>
+        </p>
+        <p><code><%= startgroup_link %></code></p>
+      <% else %>
+        <p><%= t(".generate_help", bot: "@#{bot.username}") %></p>
+        <%= button_to t(".generate_link"),
+                      generate_link_space_chat_links_path(**space_route_params),
+                      method: :post,
+                      class: "button button__sm button__secondary" %>
+      <% end %>
+    <% else %>
+      <div class="callout"><p><%= t(".unavailable") %></p></div>
+    <% end %>
+  </div>
+
+  <div class="table-scroll">
+    <% if chat_links.any? %>
+      <table class="table-list">
+        <thead>
+          <tr>
+            <th><%= t(".headers.chat_title") %></th>
+            <th><%= t(".headers.status") %></th>
+            <th><%= t(".headers.notify_meetings") %></th>
+            <th><%= t(".headers.notify_debates") %></th>
+            <th class="table-list__actions"><%= t(".headers.actions") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% chat_links.each do |chat_link| %>
+            <tr id="telegram-chat-link-<%= chat_link.id %>">
+              <td><%= chat_link.chat_title.presence || chat_link.chat_id %></td>
+              <td class="table-list__state"><%= chat_link.active? ? t(".statuses.active") : t(".statuses.inactive") %></td>
+              <td><%= chat_link.notify_meetings? ? t(".enabled") : t(".disabled") %></td>
+              <td><%= chat_link.notify_debates? ? t(".enabled") : t(".disabled") %></td>
+              <td class="table-list__actions">
+                <%= button_to (chat_link.notify_meetings? ? t(".actions.disable_meetings") : t(".actions.enable_meetings")),
+                              space_chat_link_path(chat_link, **space_route_params),
+                              method: :patch,
+                              params: { "chat_link[notify_meetings]" => !chat_link.notify_meetings? },
+                              class: "button button__sm button__secondary" %>
+                <%= button_to (chat_link.notify_debates? ? t(".actions.disable_debates") : t(".actions.enable_debates")),
+                              space_chat_link_path(chat_link, **space_route_params),
+                              method: :patch,
+                              params: { "chat_link[notify_debates]" => !chat_link.notify_debates? },
+                              class: "button button__sm button__secondary" %>
+                <%= button_to t(".actions.unlink"),
+                              space_chat_link_path(chat_link, **space_route_params),
+                              method: :delete,
+                              class: "button button__sm button__secondary",
+                              data: { confirm: t(".actions.unlink_confirm") } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="card-section">
+        <div class="callout"><p><%= t(".empty") %></p></div>
+      </div>
+    <% end %>
+  </div>
+</div>

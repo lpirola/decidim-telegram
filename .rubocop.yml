@@ -1,0 +1,13 @@
+inherit_gem:
+  decidim-dev: rubocop-decidim.yml
+
+AllCops:
+  # Matches `required_ruby_version` in the gemspec (Gemspec/RequiredRubyVersion).
+  TargetRubyVersion: 3.3
+
+# Request, system and rake task specs describe a behavior, not a class.
+RSpec/DescribeClass:
+  Exclude:
+    - "spec/requests/**/*"
+    - "spec/system/**/*"
+    - "spec/tasks/**/*"

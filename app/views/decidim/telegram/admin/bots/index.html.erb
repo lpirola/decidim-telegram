@@ -1,0 +1,52 @@
+<% add_decidim_page_title(t(".title")) %>
+<div class="card" id="telegram-bots">
+  <div class="item_show__header">
+    <h1 class="item_show__header-title">
+      <%= t(".title") %>
+      <% unless bot %>
+        <%= link_to new_bot_path, class: "button button__sm button__secondary new" do %>
+          <%= icon "add-line", class: "!w-4 !h-4" %>
+          <%= t(".new") %>
+        <% end %>
+      <% end %>
+    </h1>
+  </div>
+
+  <div class="table-scroll">
+    <% if bot %>
+      <table class="table-list">
+        <thead>
+          <tr>
+            <th><%= t(".headers.username") %></th>
+            <th><%= t(".headers.status") %></th>
+            <th><%= t(".headers.webhook_registered_at") %></th>
+            <th class="table-list__actions"><%= t(".headers.actions") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="telegram-bot-<%= bot.id %>">
+            <td>@<%= bot.username %></td>
+            <td class="table-list__state"><%= t(".statuses.#{bot.status}") %></td>
+            <td><%= bot.webhook_registered_at ? l(bot.webhook_registered_at, format: :decidim_short) : t(".never") %></td>
+            <td class="table-list__actions">
+              <%= icon_link_to "pencil-line", edit_bot_path(bot), t("decidim.admin.actions.edit"), class: "action-icon--edit" %>
+              <%= button_to t(".actions.test_connection"), test_connection_bot_path(bot), method: :post, class: "button button__sm button__secondary" %>
+              <%= button_to t(".actions.register_webhook"), register_webhook_bot_path(bot), method: :post, class: "button button__sm button__secondary" %>
+              <% if bot.active? %>
+                <%= button_to t(".actions.pause"), pause_bot_path(bot), method: :post, class: "button button__sm button__secondary" %>
+              <% elsif bot.paused? %>
+                <%= button_to t(".actions.resume"), resume_bot_path(bot), method: :post, class: "button button__sm button__secondary" %>
+              <% end %>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="card-section">
+        <div class="callout">
+          <p><%= t(".empty") %></p>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

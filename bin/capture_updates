@@ -1,0 +1,61 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Captures real updates from a TEST bot via getUpdates and stores them,
+# anonymized, under spec/fixtures/updates/captured_<update_id>.json.
+#
+# Usage (webhook must be disabled for the bot, getUpdates does not work while
+# a webhook is set):
+#
+#   TELEGRAM_BOT_TOKEN=... bin/capture_updates
+#
+# The token is read from the environment only and never printed or written.
+
+require "json"
+require "net/http"
+require "uri"
+
+token = ENV.fetch("TELEGRAM_BOT_TOKEN") do
+  warn "TELEGRAM_BOT_TOKEN is not set"
+  exit 1
+end
+
+output_dir = File.expand_path("../spec/fixtures/updates", __dir__)
+
+uri = URI("https://api.telegram.org/bot#{token}/getUpdates")
+response = Net::HTTP.get_response(uri)
+body = JSON.parse(response.body)
+unless body["ok"]
+  warn "getUpdates failed: #{body["error_code"]} #{body["description"]}"
+  exit 1
+end
+
+ids = {}
+anonymize_id = lambda do |id|
+  ids[id] ||= begin
+    fake = 100_000_000 + ids.size + 1
+    id.negative? ? -fake : fake
+  end
+end
+
+names = {}
+anonymize_name = ->(name) { names[name] ||= "anon_#{names.size + 1}" }
+
+anonymize = lambda do |node, key = nil|
+  case node
+  when Hash then node.to_h { |k, v| [k, anonymize.call(v, k)] }
+  when Array then node.map { |v| anonymize.call(v, key) }
+  when Integer
+    %w(id user_id chat_id migrate_to_chat_id migrate_from_chat_id sender_chat_id).include?(key) ? anonymize_id.call(node) : node
+  when String
+    %w(first_name last_name username title).include?(key) ? anonymize_name.call(node) : node
+  else node
+  end
+end
+
+body["result"].each do |update|
+  path = File.join(output_dir, "captured_#{update["update_id"]}.json")
+  File.write(path, "#{JSON.pretty_generate(anonymize.call(update))}\n")
+  puts "wrote #{path}"
+end
+puts "#{body["result"].size} update(s) captured"

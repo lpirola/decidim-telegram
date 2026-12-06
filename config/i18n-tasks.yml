@@ -1,0 +1,48 @@
+# i18n-tasks configuration of decidim-telegram (https://github.com/glebm/i18n-tasks).
+# Run from the gem root: `bundle exec i18n-tasks missing` / `bundle exec i18n-tasks unused`.
+
+base_locale: en
+locales: [en, pt-BR]
+
+data:
+  read:
+    - config/locales/%{locale}.yml
+  yaml:
+    write:
+      line_width: -1
+
+search:
+  paths:
+    - app
+    - lib
+  relative_roots:
+    - app/controllers
+    - app/helpers
+    - app/mailers
+    - app/presenters
+    - app/views
+
+ignore_missing:
+  # Provided by decidim-admin (shared admin action labels).
+  - decidim.admin.actions.*
+
+# Keys looked up with a computed name, which i18n-tasks cannot follow.
+ignore_unused:
+  # Form labels of `Admin::BotForm` (Decidim form builder).
+  - activemodel.attributes.bot.*
+  # `AccountLinkedEvent` (Decidim::Events::SimpleEvent builds the keys).
+  - decidim.events.telegram.*
+  # `AccountController#link`: `t(error, scope: "decidim.telegram.account.link")`.
+  - decidim.telegram.account.link.*
+  # Menus registered in `Decidim::Telegram::Menu`.
+  - decidim.telegram.account.menu.*
+  - decidim.telegram.admin.menu.*
+  # Bot status label: `t(".statuses.#{bot.status}")`.
+  - decidim.telegram.admin.bots.index.statuses.*
+  # `AdminLog::BotPresenter` (Decidim admin log, one key per action).
+  - decidim.telegram.admin_log.*
+  # Chat replies: `Handlers::Base#reply(key)` with scope "decidim.telegram.bot".
+  - decidim.telegram.bot.*
+  # `MeetingLinkMessage#t` and `GroupNotificationMessage#message_t` prefix the keys.
+  - decidim.telegram.meeting_link.*
+  - decidim.telegram.notifications.*

@@ -1,0 +1,37 @@
+{
+  "update_id": 900000004,
+  "message": {
+    "message_id": 21,
+    "from": {
+      "id": 100000001,
+      "is_bot": false,
+      "first_name": "Maria",
+      "last_name": "Teste",
+      "username": "maria_teste",
+      "language_code": "pt-br"
+    },
+    "chat": {
+      "id": -1009000000001,
+      "title": "Grupo do Processo Teste",
+      "type": "supergroup"
+    },
+    "date": 1764849780,
+    "text": "Ótima proposta, vou participar.",
+    "reply_to_message": {
+      "message_id": 20,
+      "from": {
+        "id": 200000001,
+        "is_bot": true,
+        "first_name": "Decidim Teste",
+        "username": "decidim_teste_bot"
+      },
+      "chat": {
+        "id": -1009000000001,
+        "title": "Grupo do Processo Teste",
+        "type": "supergroup"
+      },
+      "date": 1764849700,
+      "text": "Nova reunião: Reunião de teste"
+    }
+  }
+}

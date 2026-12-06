@@ -1,0 +1,30 @@
+{
+  "update_id": 900000009,
+  "message": {
+    "message_id": 14,
+    "from": {
+      "id": 100000001,
+      "is_bot": false,
+      "first_name": "Maria",
+      "last_name": "Teste",
+      "username": "maria_teste",
+      "language_code": "pt-br"
+    },
+    "chat": {
+      "id": 100000001,
+      "first_name": "Maria",
+      "last_name": "Teste",
+      "username": "maria_teste",
+      "type": "private"
+    },
+    "date": 1764849780,
+    "text": "/desvincular",
+    "entities": [
+      {
+        "offset": 0,
+        "length": 12,
+        "type": "bot_command"
+      }
+    ]
+  }
+}

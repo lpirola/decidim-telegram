@@ -1,0 +1,9 @@
+<div class="form__wrapper">
+  <div class="row column">
+    <%= form.text_field :username, help_text: t("bots.form.username_help", scope: "decidim.telegram.admin") %>
+  </div>
+  <div class="row column">
+    <%= form.password_field :token, value: nil, autocomplete: "new-password",
+                                    help_text: t("bots.form.token_help", scope: "decidim.telegram.admin") %>
+  </div>
+</div>

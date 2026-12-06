@@ -1,0 +1,30 @@
+{
+  "update_id": 900000002,
+  "message": {
+    "message_id": 12,
+    "from": {
+      "id": 100000001,
+      "is_bot": false,
+      "first_name": "Maria",
+      "last_name": "Teste",
+      "username": "maria_teste",
+      "language_code": "pt-br"
+    },
+    "chat": {
+      "id": 100000001,
+      "first_name": "Maria",
+      "last_name": "Teste",
+      "username": "maria_teste",
+      "type": "private"
+    },
+    "date": 1764849660,
+    "text": "/start abcDEF123_-xyz",
+    "entities": [
+      {
+        "offset": 0,
+        "length": 6,
+        "type": "bot_command"
+      }
+    ]
+  }
+}

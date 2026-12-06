@@ -1,0 +1,44 @@
+{
+  "update_id": 900000003,
+  "callback_query": {
+    "id": "4382bfdwdsb323b2d9",
+    "from": {
+      "id": 100000001,
+      "is_bot": false,
+      "first_name": "Maria",
+      "last_name": "Teste",
+      "username": "maria_teste",
+      "language_code": "pt-br"
+    },
+    "message": {
+      "message_id": 13,
+      "from": {
+        "id": 200000001,
+        "is_bot": true,
+        "first_name": "Decidim Teste",
+        "username": "decidim_teste_bot"
+      },
+      "chat": {
+        "id": 100000001,
+        "first_name": "Maria",
+        "last_name": "Teste",
+        "username": "maria_teste",
+        "type": "private"
+      },
+      "date": 1764849720,
+      "text": "Nova reunião: Reunião de teste",
+      "reply_markup": {
+        "inline_keyboard": [
+          [
+            {
+              "text": "Receber link",
+              "callback_data": "meeting_link:1"
+            }
+          ]
+        ]
+      }
+    },
+    "chat_instance": "-1234567890123456789",
+    "data": "meeting_link:1"
+  }
+}
