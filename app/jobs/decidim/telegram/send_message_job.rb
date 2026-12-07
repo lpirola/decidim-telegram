@@ -8,7 +8,7 @@ module Decidim
     # `retry_after` seconds Telegram asks for (no jitter, no backoff), up to
     # `MAX_ATTEMPTS` executions; then the message is dropped and logged.
     # The message is sent only while the bot is active (kill switch).
-    class SendMessageJob < Decidim::ApplicationJob
+    class SendMessageJob < ApplicationJob
       queue_as :default
       # The arguments carry the chat id (the Telegram user id) and the text
       # (nicknames, profile and online meeting URLs): keep them out of logs.

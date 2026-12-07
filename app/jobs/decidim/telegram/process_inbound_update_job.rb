@@ -9,7 +9,7 @@ module Decidim
     # route the same update twice. Updates of a bot that is not active stay
     # unprocessed; `Admin::ResumeBot` enqueues them again. A processed update
     # keeps only its `update_id`.
-    class ProcessInboundUpdateJob < Decidim::ApplicationJob
+    class ProcessInboundUpdateJob < ApplicationJob
       queue_as :default
 
       def perform(inbound_update_id)

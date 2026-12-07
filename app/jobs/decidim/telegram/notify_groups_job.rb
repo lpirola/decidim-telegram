@@ -18,7 +18,7 @@ module Decidim
     # `retry_after`; groups that already got the message are skipped then.
     # A 400 with `migrate_to_chat_id` (the group became a supergroup) moves
     # the link to the new chat id and sends again once.
-    class NotifyGroupsJob < Decidim::ApplicationJob
+    class NotifyGroupsJob < ApplicationJob
       queue_as :default
 
       MAX_ATTEMPTS = 10

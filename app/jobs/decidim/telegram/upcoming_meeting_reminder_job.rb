@@ -11,7 +11,7 @@ module Decidim
     # visible to the user (`MeetingLink.visible_to?`). The online URL follows
     # the same rule as the "Get the link" button (`MeetingLink#status`).
     # Each message is sent by `SendMessageJob` (429 retries, kill switch).
-    class UpcomingMeetingReminderJob < Decidim::ApplicationJob
+    class UpcomingMeetingReminderJob < ApplicationJob
       queue_as :default
       # The arguments list the users registered in the meeting.
       self.log_arguments = false

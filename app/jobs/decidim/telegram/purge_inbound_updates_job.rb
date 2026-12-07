@@ -9,7 +9,7 @@ module Decidim
     # It also deletes the Telegram accounts and tokens of deleted Decidim
     # users: a safety net for `AccountCleanup`, which logs and swallows its
     # errors. Returns the number of deleted updates.
-    class PurgeInboundUpdatesJob < Decidim::ApplicationJob
+    class PurgeInboundUpdatesJob < ApplicationJob
       queue_as :default
 
       def perform(days = Decidim::Telegram.inbound_updates_retention_days)
